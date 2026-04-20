@@ -3,6 +3,12 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$database = env('DB_DATABASE', database_path('database.sqlite'));
+
+if ($database && ! str_starts_with($database, '/') && ! preg_match('/^[A-Z]:\\\\/', $database)) {
+    $database = database_path($database);
+}
+
 return [
 
     /*
@@ -35,7 +41,7 @@ return [
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
-            'database' => env('DB_DATABASE', database_path('database.sqlite')),
+            'database' => $database,
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
             'busy_timeout' => null,

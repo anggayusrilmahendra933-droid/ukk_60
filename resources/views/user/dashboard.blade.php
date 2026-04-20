@@ -22,7 +22,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="col-md-4">
         <div class="card border-0 shadow-sm h-100 rounded-4">
             <div class="card-body p-4 d-flex align-items-center gap-3">
@@ -74,10 +74,10 @@
                                             <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending Approval</span>
                                         @elseif($item->status === 'borrowed')
                                             @php
-                                                $isPast = now()->greaterThan($item->due_date);
+                                                $isPast = $item->due_at ? now()->greaterThan($item->due_at) : false;
                                             @endphp
                                             <span class="badge {{ $isPast ? 'bg-danger' : 'bg-success' }}">
-                                                {{ $isPast ? 'Terlambat! Batas: ' : 'Jatuh Tempo: ' }} {{ $item->due_date->format('d/m/Y') }}
+                                                {{ $isPast ? 'Terlambat! Batas: ' : 'Jatuh Tempo: ' }} {{ $item->due_at ? $item->due_at->format('d/m/Y') : '-' }}
                                             </span>
                                         @endif
                                     </td>

@@ -11,7 +11,7 @@
                 <i class="bi bi-printer me-1"></i> Cetak PDF
             </button>
         </div>
-        
+
         <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle" style="font-size:14px;">
                 <thead class="table-light text-center">
@@ -35,10 +35,10 @@
                                 {{ $item->book->title }}
                             </td>
                             <td class="text-center">
-                                {{ $item->borrow_date ? $item->borrow_date->format('d/m/Y') : '-' }}
+                                {{ $item->borrowed_at ? $item->borrowed_at->format('d/m/Y') : '-' }}
                             </td>
                             <td class="text-center">
-                                {{ $item->due_date ? $item->due_date->format('d/m/Y') : '-' }}
+                                {{ $item->due_at ? $item->due_at->format('d/m/Y') : '-' }}
                             </td>
                             <td class="text-center">
                                 @if($item->status === 'pending')

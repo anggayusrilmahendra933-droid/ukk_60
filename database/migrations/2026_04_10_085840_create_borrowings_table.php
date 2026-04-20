@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('book_id')->constrained()->onDelete('cascade');
-            $table->date('borrow_date');
-            $table->date('due_date');
-            $table->date('return_date')->nullable();
-            $table->enum('status', ['borrowed', 'returned', 'overdue'])->default('borrowed');
+            $table->dateTime('borrowed_at');
+            $table->dateTime('due_at');
+            $table->dateTime('returned_at')->nullable();
+            $table->enum('status', ['pending', 'borrowed', 'returned', 'overdue'])->default('pending');
             $table->timestamps();
         });
     }

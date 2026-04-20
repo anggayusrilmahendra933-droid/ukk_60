@@ -11,7 +11,7 @@
                 <i class="bi bi-plus-lg me-1"></i> Tambah Buku
             </a>
         </div>
-        
+
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead class="table-light">
@@ -43,7 +43,7 @@
                             </td>
                             <td><span class="badge bg-secondary bg-opacity-25 text-dark">{{ $book->category->name ?? '-' }}</span></td>
                             <td class="text-muted" style="font-size:13px;">{{ $book->publisher }}</td>
-                            <td>{{ $book->year }}</td>
+                            <td>{{ $book->published_year }}</td>
                             <td>
                                 @if($book->stock > 0)
                                     <span class="badge bg-success">{{ $book->stock }}</span>

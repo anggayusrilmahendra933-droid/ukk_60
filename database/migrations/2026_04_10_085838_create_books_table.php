@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('author');
             $table->string('publisher');
-            $table->year('year');
+            $table->year('published_year');
             $table->string('isbn')->nullable();
             $table->integer('stock')->default(0);
             $table->string('cover_image')->nullable();

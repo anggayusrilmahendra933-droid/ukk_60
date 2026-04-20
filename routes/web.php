@@ -42,20 +42,20 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 */
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-    
+
     // Kelola Kategori & Buku
     Route::resource('kategori', CategoryController::class);
     Route::resource('buku', BookController::class);
-    
+
     // Kelola Anggota
-    Route::resource('anggota', MemberController::class)->except(['create', 'store', 'show']);
-    
+    Route::resource('anggota', MemberController::class)->parameters(['anggota' => 'anggota'])->except(['create', 'store', 'show']);
+
     // Peminjaman & Laporan
     Route::get('/peminjaman', [AdminBorrowingController::class, 'index'])->name('peminjaman.index');
     Route::post('/peminjaman/{borrowing}/approve', [AdminBorrowingController::class, 'approve'])->name('peminjaman.approve');
     Route::post('/peminjaman/{borrowing}/return', [AdminBorrowingController::class, 'returnBook'])->name('peminjaman.return');
     Route::post('/peminjaman/{borrowing}/reject', [AdminBorrowingController::class, 'reject'])->name('peminjaman.reject');
-    
+
     Route::get('/laporan', [AdminBorrowingController::class, 'laporan'])->name('laporan');
 });
 
@@ -66,11 +66,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 */
 Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
-    
+
     // Koleksi & Peminjaman
     Route::get('/buku', [UserBookController::class, 'index'])->name('buku');
     Route::post('/buku/{book}/pinjam', [UserBorrowingController::class, 'store'])->name('buku.pinjam');
-    
+
     Route::get('/peminjaman', [UserBorrowingController::class, 'index'])->name('peminjaman');
     Route::get('/riwayat', [UserBorrowingController::class, 'history'])->name('riwayat');
 });

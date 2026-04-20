@@ -48,16 +48,16 @@
                                         @endif
                                     </td>
                                     <td class="text-muted" style="font-size:13px;">
-                                        {{ $item->borrow_date ? $item->borrow_date->format('d M Y') : '-' }}
+                                        {{ $item->borrowed_at ? $item->borrowed_at->format('d M Y') : '-' }}
                                     </td>
                                     <td>
-                                        @if($item->status === 'borrowed' && $item->due_date)
+                                        @if($item->status === 'borrowed' && $item->due_at)
                                             @php
-                                                $isNear = now()->diffInDays($item->due_date, false) <= 3;
-                                                $isPast = now()->greaterThan($item->due_date);
+                                                $isNear = now()->diffInDays($item->due_at, false) <= 3;
+                                                $isPast = now()->greaterThan($item->due_at);
                                             @endphp
                                             <span class="badge {{ $isPast ? 'bg-danger' : ($isNear ? 'bg-warning text-dark' : 'bg-info text-dark') }} fs-6">
-                                                {{ $item->due_date->format('d M Y') }}
+                                                {{ $item->due_at->format('d M Y') }}
                                             </span>
                                             @if($isPast)
                                                 <div class="text-danger mt-1" style="font-size:11px;"><i class="bi bi-exclamation-triangle"></i> Terlambat! Segera kembalikan ke perpustakaan.</div>

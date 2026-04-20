@@ -8,7 +8,7 @@
         <h5 class="mb-1 fw-semibold" style="color:#1e3a5f;">Koleksi Buku</h5>
         <p class="mb-0 text-muted" style="font-size:13px;">Temukan dan pinjam koleksi buku perpustakaan digital kami.</p>
     </div>
-    
+
     <form action="{{ route('user.buku') }}" method="GET" class="d-flex" style="max-width: 400px; width: 100%;">
         <div class="input-group shadow-sm">
             <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
@@ -30,7 +30,7 @@
                             <i class="bi bi-book text-opacity-25" style="font-size: 5rem;"></i>
                         </div>
                     @endif
-                    
+
                     <div class="position-absolute top-0 end-0 p-2">
                         @if($book->stock > 0)
                             <span class="badge bg-success shadow-sm">Tersedia {{ $book->stock }}</span>
@@ -39,7 +39,7 @@
                         @endif
                     </div>
                 </div>
-                
+
                 <div class="card-body d-flex flex-column p-4">
                     <span class="badge bg-primary bg-opacity-10 text-primary mb-2 align-self-start" style="font-size:11px;">
                         {{ $book->category->name ?? 'Umum' }}
@@ -48,13 +48,16 @@
                     <p class="card-text text-muted mb-3" style="font-size:12px;">
                         <i class="bi bi-person me-1"></i> {{ $book->author }}
                         <br>
-                        <i class="bi bi-building me-1 mt-1 d-inline-block"></i> {{ $book->publisher }} ({{ $book->year }})
+                        <i class="bi bi-building me-1 mt-1 d-inline-block"></i> {{ $book->publisher }} ({{ $book->published_year }})
                     </p>
-                    
+
                     <div class="mt-auto pt-3 border-top">
                         @if($book->stock > 0)
                             <form action="{{ route('user.buku.pinjam', $book->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin mengajukan peminjaman buku ini?');">
                                 @csrf
+                                <div class="mb-2">
+                                    <input type="date" name="due_at" class="form-control form-control-sm" min="{{ date('Y-m-d', strtotime('+1 day')) }}" value="{{ date('Y-m-d', strtotime('+7 days')) }}" required>
+                                </div>
                                 <button type="submit" class="btn btn-outline-warning w-100 fw-medium rounded-pill border-2">
                                     <i class="bi bi-journal-plus me-1"></i> Ajukan Pinjaman
                                 </button>

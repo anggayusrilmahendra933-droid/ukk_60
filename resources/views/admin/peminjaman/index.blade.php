@@ -8,7 +8,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h5 class="mb-0 fw-semibold" style="color:#d97706;"><i class="bi bi-arrow-left-right me-2"></i>Daftar Peminjaman Aktif</h5>
         </div>
-        
+
         <ul class="nav nav-pills mb-4" id="pills-tab" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active rounded-pill px-4" id="pills-pending-tab" data-bs-toggle="pill" data-bs-target="#pills-pending" type="button" role="tab">Menunggu Persetujuan</button>
@@ -64,7 +64,7 @@
                                     </tr>
                                 @endif
                             @endforeach
-                            
+
                             @if(!$hasPending)
                                 <tr>
                                     <td colspan="5" class="text-center py-4 text-muted">Tidak ada pengajuan buku yang tertunda.</td>
@@ -92,9 +92,9 @@
                             @php $hasBorrowed = false; @endphp
                             @foreach($borrowings as $item)
                                 @if($item->status === 'borrowed')
-                                    @php 
-                                        $hasBorrowed = true; 
-                                        $isPastDue = now()->greaterThan($item->due_date);
+                                    @php
+                                        $hasBorrowed = true;
+                                        $isPastDue = $item->due_at ? now()->greaterThan($item->due_at) : false;
                                     @endphp
                                     <tr>
                                         <td>
@@ -103,10 +103,10 @@
                                         <td>
                                             <div class="fw-medium text-primary">{{ $item->book->title }}</div>
                                         </td>
-                                        <td class="text-muted" style="font-size:13px;">{{ $item->borrow_date->format('d M Y') }}</td>
+                                        <td class="text-muted" style="font-size:13px;">{{ $item->borrowed_at ? $item->borrowed_at->format('d M Y') : '-' }}</td>
                                         <td>
                                             <span class="badge {{ $isPastDue ? 'bg-danger' : 'bg-warning text-dark' }}">
-                                                {{ $item->due_date->format('d M Y') }}
+                                                {{ $item->due_at ? $item->due_at->format('d M Y') : '-' }}
                                             </span>
                                         </td>
                                         <td class="text-center">
@@ -118,7 +118,7 @@
                                     </tr>
                                 @endif
                             @endforeach
-                            
+
                             @if(!$hasBorrowed)
                                 <tr>
                                     <td colspan="5" class="text-center py-4 text-muted">Belum ada buku yang sedang dipinjam saat ini.</td>

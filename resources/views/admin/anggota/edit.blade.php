@@ -15,18 +15,28 @@
                 <form action="{{ route('admin.anggota.update', $member->id) }}" method="POST">
                     @csrf
                     @method('PUT')
-                    
+
                     <div class="mb-3">
                         <label class="form-label fw-medium text-muted">Nama Lengkap</label>
                         <input type="text" name="name" class="form-control rounded-3 py-2" value="{{ old('name', $member->name) }}" required>
                     </div>
-                    
+
                     <div class="mb-4">
                         <label class="form-label fw-medium text-muted">Alamat Email</label>
                         <input type="email" name="email" class="form-control rounded-3 py-2" value="{{ old('email', $member->email) }}" required>
                     </div>
 
-                    <p class="text-muted" style="font-size:12px;"><i class="bi bi-info-circle me-1"></i>Password tidak dapat diubah oleh admin. Anggota harus merubahnya sendiri secara mandiri atau admin menghapus akunnya.</p>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium text-muted">Password Baru (Opsional)</label>
+                        <input type="password" name="password" class="form-control rounded-3 py-2" placeholder="Kosongkan jika tidak ingin mengubah">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-medium text-muted">Konfirmasi Password Baru</label>
+                        <input type="password" name="password_confirmation" class="form-control rounded-3 py-2" placeholder="Kosongkan jika tidak ingin mengubah">
+                    </div>
+
+                    <p class="text-muted" style="font-size:12px;"><i class="bi bi-info-circle me-1"></i>Password dapat diubah oleh admin. Kosongkan field password jika tidak ingin mengubah.</p>
 
                     <button type="submit" class="btn btn-warning text-white fw-medium rounded-3 px-4 py-2">
                         <i class="bi bi-save me-1"></i> Perbarui Data Anggota
