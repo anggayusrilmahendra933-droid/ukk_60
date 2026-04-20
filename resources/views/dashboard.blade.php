@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="mb-4">
-    <h5 class="fw-semibold">Selamat datang, {{ auth()->user()->Angga yusril mahend}}!</h5>
+    <h5 class="fw-semibold">Selamat datang, {{ auth()->user()->}}!</h5>
     <p class="text-muted mb-0" style="font-size:14px;">Temukan dan pinjam buku favoritmu di sini.</p>
 </div>
 
